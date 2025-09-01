@@ -50,7 +50,7 @@ const Signup = () => {
   };
 
   return (
-    <form className={styles.container} onSubmit={handleSubmit}>
+    <form className={styles.container} onSubmit={handleSubmit} noValidate>
       <h2>Sign Up</h2>
 
       <input
@@ -61,6 +61,7 @@ const Signup = () => {
         onChange={handleChange}
         required
         className={styles.input}
+        autoComplete="name"
       />
 
       <input
@@ -71,9 +72,11 @@ const Signup = () => {
         onChange={handleChange}
         required
         className={styles.input}
+        max={new Date().toISOString().split('T')[0]} // prevent selecting future DOB
+        autoComplete="bday"
       />
 
-      <div style={{ display: 'flex', margin: '10px 0' }}>
+      <div className={styles.emailOtpContainer}>
         <input
           name="email"
           type="email"
@@ -82,7 +85,8 @@ const Signup = () => {
           onChange={handleChange}
           required
           className={styles.input}
-          style={{ flex: 1, marginRight: 8 }}
+          style={{ flex: 1, marginRight: '8px' }}
+          autoComplete="email"
         />
         <button type="button" className={styles.button} onClick={sendOtp}>
           Get OTP
@@ -98,6 +102,7 @@ const Signup = () => {
           required
           className={styles.input}
           style={{ margin: '10px 0', width: '100%' }}
+          autoComplete="one-time-code"
         />
       )}
 
@@ -110,9 +115,11 @@ const Signup = () => {
         required
         className={styles.input}
         style={{ margin: '10px 0' }}
+        autoComplete="new-password"
+        minLength={6}
       />
 
-      <button type="submit" className={styles.button}>
+      <button type="submit" className={styles.button} disabled={!otpSent || !form.otp}>
         Sign Up
       </button>
 
@@ -121,6 +128,9 @@ const Signup = () => {
         <span
           style={{ color: '#1976d2', cursor: 'pointer', textDecoration: 'underline' }}
           onClick={() => navigate('/login')}
+          role="button"
+          tabIndex={0}
+          onKeyPress={e => e.key === 'Enter' && navigate('/login')}
         >
           Sign in
         </span>
